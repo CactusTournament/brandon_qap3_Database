@@ -1,3 +1,10 @@
+/**
+ * CD Model
+ * Defines the structure of a CD document in MongoDB using Mongoose
+ * Author: Brandon Maloney
+ * Date: 2025-12-05
+ */
+
 const mongoose = require('mongoose');
 
 const cdSchema = new mongoose.Schema({
