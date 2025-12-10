@@ -1,4 +1,14 @@
+/**
+ * CD Controller
+ * Handles all CRUD operations for CDs using Mongoose
+ * Author: Brandon Maloney
+ * Date: 2025-12-05
+ */
+
 const Cd = require('../models/cd.model');
+const validateCd = require("../validators/cd.validator");
+
+
 
 // GET all CDs
 async function getCds(req, res) {
@@ -24,31 +34,35 @@ async function getCds(req, res) {
 
 // POST a new CD
 async function createCd(req, res) {
-  try {
-    const { title, artist, genre, year } = req.body;
-    const newCd = new Cd({ title, artist, genre, year });
-    await newCd.save();
-    res.status(201).json(newCd);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to create CD' });
-  }
+const { error } = validateCd(req.body);
+if (error) {
+  return res.status(400).json({ error });
+}
+
+
+  const { title, artist, genre, year } = req.body;
+  const newCd = new Cd({ title, artist, genre, year });
+  await newCd.save();
+  res.status(201).json(newCd);
 }
 
 // PUT - Update CD by ID
 async function updateCd(req, res) {
-  try {
-    const { id } = req.params;
-    const updateData = req.body;
-
-    const updatedCd = await Cd.findByIdAndUpdate(id, updateData, { new: true });
-    if (!updatedCd) {
-      return res.status(404).json({ error: 'CD not found' });
-    }
-    res.json(updatedCd);
-  } catch (error) {
-    res.status(500).json({ error: 'Failed to update CD' });
-  }
+const { error } = validateCd(req.body);
+if (error) {
+  return res.status(400).json({ error });
 }
+
+  const { id } = req.params;
+  const updatedCd = await Cd.findByIdAndUpdate(id, req.body, { new: true });
+  
+  if (!updatedCd) {
+    return res.status(404).json({ error: 'CD not found' });
+  }
+
+  res.json(updatedCd);
+}
+
 
 // DELETE - Delete CD by ID
 async function deleteCd(req, res) {
