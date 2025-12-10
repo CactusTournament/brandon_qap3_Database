@@ -3,7 +3,7 @@ const dotenv = require('dotenv');
 const { connectDb } = require('./db');
 const cdRoutes = require('./routes/cd.routes');
 
-// Load environment variables
+// Load environment variables.
 dotenv.config();
 
 // Initialize express app
