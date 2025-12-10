@@ -111,3 +111,6 @@ curl -X POST http://localhost:3000/cds \
 
 ## License  
 This project is for **academic purposes only**.  
+
+> **Note:** This project is submitted 7 days late, and I am not expecting a grade for it.
+
